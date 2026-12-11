@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UniversityERP — Complete Client Workflow &amp; Operations Handbook</title>
+<style>
+  @page { size: A4; margin: 2cm; }
+  body {
+    font-family: "Calibri", "Segoe UI", Arial, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.45;
+    color: #1a1a1a;
+    max-width: 21cm;
+    margin: 0 auto;
+    padding: 1.5cm;
+  }
+  h1 {
+    font-size: 22pt;
+    color: #1f3864;
+    border-bottom: 3px solid #1f3864;
+    padding-bottom: 6px;
+    margin-top: 30px;
+    page-break-after: avoid;
+  }
+  h2 {
+    font-size: 15pt;
+    color: #2e5496;
+    border-bottom: 1px solid #b4c6e7;
+    padding-bottom: 4px;
+    margin-top: 24px;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 12pt;
+    color: #2e5496;
+    margin-top: 18px;
+    page-break-after: avoid;
+  }
+  h4 {
+    font-size: 11pt;
+    color: #1f3864;
+    margin-top: 14px;
+    page-break-after: avoid;
+  }
+  p { margin: 6px 0; text-align: justify; }
+  ul, ol { margin: 6px 0 6px 20px; padding-left: 10px; }
+  li { margin-bottom: 3px; }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 10px 0 16px 0;
+    font-size: 9.5pt;
+    page-break-inside: auto;
+  }
+  th {
+    background: #1f3864;
+    color: #ffffff;
+    border: 1px solid #1f3864;
+    padding: 6px 8px;
+    text-align: left;
+    font-weight: 600;
+    vertical-align: top;
+  }
+  td {
+    border: 1px solid #b4c6e7;
+    padding: 5px 8px;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: #f2f6fc; }
+  tr { page-break-inside: avoid; }
+  code, pre {
+    font-family: "Consolas", "Courier New", monospace;
+    background: #f4f4f4;
+    border: 1px solid #ddd;
+    padding: 2px 4px;
+    border-radius: 3px;
+    font-size: 9pt;
+  }
+  pre {
+    display: block;
+    padding: 10px;
+    white-space: pre-wrap;
+    margin: 10px 0;
+  }
+  blockquote {
+    border-left: 4px solid #2e5496;
+    background: #eef3fb;
+    margin: 10px 0;
+    padding: 8px 14px;
+    font-style: italic;
+  }
+  .cover {
+    text-align: center;
+    padding: 60px 0 40px 0;
+    border-bottom: 3px double #1f3864;
+    margin-bottom: 30px;
+  }
+  .cover h1 {
+    border: none;
+    font-size: 28pt;
+    margin-bottom: 6px;
+    page-break-after: avoid;
+  }
+  .cover .subtitle {
+    font-size: 16pt;
+    color: #2e5496;
+    margin-bottom: 20px;
+  }
+  .cover .meta {
+    font-size: 10pt;
+    color: #555;
+    line-height: 1.8;
+  }
+  .toc {
+    background: #f7f9fc;
+    border: 1px solid #b4c6e7;
+    padding: 12px 20px;
+    margin: 20px 0;
+  }
+  .toc ol { margin-left: 18px; }
+  .note {
+    background: #fff8e1;
+    border-left: 4px solid #f0b400;
+    padding: 8px 14px;
+    margin: 12px 0;
+    font-size: 9.5pt;
+  }
+  .critical {
+    background: #fdecea;
+    border-left: 4px solid #c0392b;
+    padding: 8px 14px;
+    margin: 12px 0;
+    font-size: 9.5pt;
+  }
+  .page-break { page-break-before: always; }
+  .no-break { page-break-inside: avoid; }
+  hr { border: none; border-top: 1px solid #b4c6e7; margin: 24px 0; }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<div class="cover">
+  <h1>UniversityERP</h1>
+  <div class="subtitle">Complete Client Workflow &amp; Operations Handbook</div>
+  <div class="meta">
+    <strong>Document ID:</strong> UERP-CL-WF-001<br>
+    <strong>Version:</strong> 1.0<br>
+    <strong>System Baseline:</strong> v2.98.11 (December 2026)<br>
+    <strong>Prepared for:</strong> University leadership, Registrar, Admissions, Finance, Examinations, Campus Administration, HR, IT, Implementation and Support teams<br>
+    <strong>Document type:</strong> Business workflow reference — no technical code required
+  </div>
+</div>
+
+<!-- ============ DOCUMENT CONTROL ============ -->
+<h2>Document Control</h2>
+<table>
+  <tr><th style="width:30%">Item</th><th>Detail</th></tr>
+  <tr><td>Owner</td><td>Implementation Lead / Solution Architect</td></tr>
+  <tr><td>Business approvers</td><td>Registrar, Finance Head, Controller of Examinations, University IT Director</td></tr>
+  <tr><td>Scope</td><td>All 18 functional domains, all 24 roles, full setup-to-operations lifecycle</td></tr>
+  <tr><td>Related documents</td><td>Architecture &amp; Engineering Book; Appendix A (database models); Appendix B (API catalogue); Appendix C (frontend pages)</td></tr>
+  <tr><td>Status</td><td>Generated draft for client review and sign-off</td></tr>
+  <tr><td>Change control</td><td>Any change after sign-off follows the Change Impact review and UAT</td></tr>
+</table>
+
+<!-- ============ TOC ============ -->
+<div class="toc">
+  <h3 style="margin-top:0">Table of Contents</h3>
+  <ol>
+    <li>Purpose and How to Use This Handbook</li>
+    <li>System Overview for Business Users</li>
+    <li>The Setup-First Principle and Dependency Map</li>
+    <li>Master Data Setup Workflows (W-01 to W-09)</li>
+    <li>Admission Workflows (W-10 to W-15)</li>
+    <li>Academic Delivery Workflows (W-16 to W-21)</li>
+    <li>Examination Workflows (W-22 to W-26)</li>
+    <li>Finance Workflows (W-27 to W-30)</li>
+    <li>Campus Services Workflows (W-31 to W-34)</li>
+    <li>Staff, HR and Support Workflows (W-35 to W-38)</li>
+    <li>Role-by-Role Daily Operations Guide</li>
+    <li>Existing Data Migration Workflow (W-39)</li>
+    <li>Excel Migration Template Workbook</li>
+    <li>UAT, Go-Live and Hypercare</li>
+    <li>Operations, Backup and Incident Handling</li>
+    <li>Troubleshooting Guide</li>
+    <li>Appendices: RACI, Glossary, Module Map, Sign-Off</li>
+  </ol>
+</div>
+
+<!-- ============ 1 ============ -->
+<h1 class="page-break">1. Purpose and How to Use This Handbook</h1>
+
+<p>This handbook explains <strong>every workflow the client will run in UniversityERP</strong>, in the order the system requires. Each workflow states:</p>
+<ul>
+  <li><strong>Purpose</strong> — why it exists</li>
+  <li><strong>Trigger</strong> — what starts it</li>
+  <li><strong>Actors</strong> — who does it</li>
+  <li><strong>Preconditions</strong> — what must already exist</li>
+  <li><strong>Steps</strong> — exact sequence</li>
+  <li><strong>States</strong> — how the record moves</li>
+  <li><strong>Business rules</strong> — what the system enforces</li>
+  <li><strong>Exceptions</strong> — what to do when something goes wrong</li>
+  <li><strong>Outputs</strong> — what is produced</li>
+  <li><strong>Audit</strong> — what is recorded</li>
+</ul>
+
+<h3>Reading paths</h3>
+<table>
+  <tr><th>Reader</th><th>Read first</th></tr>
+  <tr><td>University sponsor / executive</td><td>Sections 1, 2, 3, 14, 15</td></tr>
+  <tr><td>Registrar / Admissions</td><td>Sections 3, 4, 5, 11</td></tr>
+  <tr><td>Finance</td><td>Sections 4, 8, 12, 13</td></tr>
+  <tr><td>Examinations</td><td>Sections 7, 16</td></tr>
+  <tr><td>Campus administration</td><td>Sections 6, 9</td></tr>
+  <tr><td>HR</td><td>Sections 10, 11</td></tr>
+  <tr><td>IT / migration</td><td>Sections 3, 12, 13, 15</td></tr>
+  <tr><td>UAT teams</td><td>Sections 5–10, 14, 16</td></tr>
+</table>
+
+<div class="critical">
+  <strong>Key principle repeated throughout:</strong> configure and publish the foundation before anyone applies, enrols or transacts. If setup is out of order, downstream screens will be empty or wrong. That is by design, not a defect.
+</div>
+
+<!-- ============ 2 ============ -->
+<h1 class="page-break">2. System Overview for Business Users</h1>
+
+<p>UniversityERP runs the full institutional lifecycle across four backend services, two web portals and five infrastructure services. For business users, the important points are:</p>
+<ul>
+  <li><strong>Admin Portal</strong> — used by administrators, faculty, staff, counsellors and proctors.</li>
+  <li><strong>Student Portal</strong> — used by students and parents.</li>
+  <li><strong>Applicant Portal</strong> — public admission application surface.</li>
+  <li><strong>Notification service</strong> — sends email, SMS (DLT-compliant) and WhatsApp asynchronously.</li>
+  <li><strong>Certificate service</strong> — renders official A4 PDFs: marksheets, certificates, tabulation reports.</li>
+  <li><strong>Exam engine</strong> — runs computer-based exams in real time with heartbeat monitoring, proctor streaming and webcam snapshots.</li>
+  <li><strong>Search and logs</strong> — full-text search and audit logs.</li>
+  <li><strong>Document store</strong> — secure storage of documents, photos, contracts, snapshots and backups.</li>
+</ul>
+
+<p><strong>Scale of the system (for client context):</strong> 18 end-to-end functional domains, 259 data entities, 111 controllers, 1,643 service endpoints, 139 portal pages, all under strict multi-tenant isolation.</p>
+
+<h3>Tenant structure</h3>
+<pre>Platform
+└── University
+    ├── Institute / Campus A
+    │   ├── School
+    │   │   └── Department
+    │   │       └── Program / Degree
+    │   └── Campus operations (batches, rooms, faculty, hostel, transport)
+    ├── Institute / Campus B
+    └── Central university departments</pre>
+
+<h3>Access scopes</h3>
+<table>
+  <tr><th>Scope</th><th>Meaning</th><th>Typical roles</th></tr>
+  <tr><td>University</td><td>Cross-campus authority</td><td>SuperAdmin, UnivAdmin, Registrar, Controller of Examinations</td></tr>
+  <tr><td>Institute</td><td>Strictly one campus</td><td>InstAdmin, Warden, Transport Incharge, Librarian</td></tr>
+  <tr><td>Both</td><td>Assigned at either level</td><td>Dean/HOD, Finance Head, Accounts Officer, Section Officer</td></tr>
+</table>
+
+<p><strong>Multiple roles per user:</strong> a person can hold several roles at once (for example Professor + HOD + Admission Approver). All permissions combine automatically; the user does not switch accounts.</p>
+
+<!-- ============ 3 ============ -->
+<h1 class="page-break">3. The Setup-First Principle and Dependency Map</h1>
+
+<p>Every downstream screen depends on upstream master data. The correct order is fixed:</p>
+
+<table>
+  <tr><th style="width:8%">Order</th><th>Configure</th><th>Then it unlocks</th></tr>
+  <tr><td>1</td><td>Tenant and university root</td><td>Everything</td></tr>
+  <tr><td>2</td><td>Institutes / campuses</td><td>Admissions, fees, HR, facilities</td></tr>
+  <tr><td>3</td><td>Schools and departments</td><td>Programs, subjects, faculty</td></tr>
+  <tr><td>4</td><td>Programs / degrees and specialisations</td><td>Admission cycles, curriculum, fee structures</td></tr>
+  <tr><td>5</td><td>Academic years and terms</td><td>Timetable, exams, fees, admissions</td></tr>
+  <tr><td>6</td><td>Subjects and curriculum</td><td>Timetable, attendance, exams</td></tr>
+  <tr><td>7</td><td>Fee heads and fee structures</td><td>Applicant fee, student fee, receipts</td></tr>
+  <tr><td>8</td><td>Admission cycle, seat matrix, eligibility, document checklist</td><td>Applicant portal dropdowns</td></tr>
+  <tr><td>9</td><td>Workflows and approvers</td><td>All approval routes</td></tr>
+  <tr><td>10</td><td>Users, roles and scopes</td><td>All portals</td></tr>
+  <tr><td>11</td><td>Notification and document templates</td><td>All communication and certificates</td></tr>
+  <tr><td>12</td><td>Publish admission cycle</td><td>Applicants can apply</td></tr>
+  <tr><td>13</td><td>Open student self-service</td><td>Students and parents can log in</td></tr>
+</table>
+
+<h3>Common client symptom and its root cause</h3>
+<table>
+  <tr><th>Symptom</th><th>Root cause</th><th>Fix</th></tr>
+  <tr><td>Applicant dropdown is empty</td><td>Admission cycle not published, or program inactive</td><td>Publish cycle after review; activate program</td></tr>
+  <tr><td>Student cannot see fees</td><td>Fee structure effective date not reached or program not mapped</td><td>Correct effective date and mapping</td></tr>
+  <tr><td>Faculty cannot enter marks</td><td>Exam/assessment not scheduled</td><td>Schedule assessment first</td></tr>
+  <tr><td>Certificate not generated</td><td>Template inactive or serial range missing</td><td>Activate template; assign serials</td></tr>
+  <tr><td>User sees wrong campus</td><td>Role scope incorrect</td><td>Correct scope assignment</td></tr>
+</table>
+
+<!-- ============ 4 ============ -->
+<h1 class="page-break">4. Master Data Setup Workflows</h1>
+
+<h2>Workflow W-01: Platform Provisioning</h2>
+<p><strong>Purpose:</strong> Prepare a new environment before any university data exists.</p>
+<p><strong>Trigger:</strong> New university onboarding or disaster recovery rebuild.</p>
+<p><strong>Actors:</strong> SuperAdmin, platform IT.</p>
+<h3>Steps</h3>
+<ol>
+  <li>Confirm all environment settings are correct: database connection, cache, file storage, search, encryption keys, notification credentials.</li>
+  <li>Confirm deployment mode: single university or multi-tenant.</li>
+  <li>Confirm wildcard domain and sub-domain routing for the university console and campus portals.</li>
+  <li>Apply the database structure and verify expected table count against the reference.</li>
+  <li>Load seed data in strict order: SuperAdmin account → roles and scopes → security defaults and password policy → system settings → academic degree catalogue → document templates → admission workflow → leave workflow → reservation workflow.</li>
+  <li>Create the university root record.</li>
+  <li>Create the first UnivAdmin and issue credentials with forced reset.</li>
+  <li>Test: SuperAdmin login with multi-factor, backup creation, maintenance mode toggle, tenant isolation.</li>
+</ol>
+<p><strong>Business rules:</strong> SuperAdmin must use multi-factor authentication. All SuperAdmin actions are permanently audited. No production data load occurs before seeds are verified.</p>
+<p><strong>Outputs:</strong> Working environment, first admin account, baseline configuration report.</p>
+
+<h2>Workflow W-02: University and Campus Setup</h2>
+<p><strong>Purpose:</strong> Create the legal university and its constituent campuses.</p>
+<p><strong>Actors:</strong> SuperAdmin (university root), UnivAdmin (campuses).</p>
+<h3>Steps</h3>
+<ol>
+  <li>Enter university legal name, short name, code, registered address, contact details and branding.</li>
+  <li>Create each institute/campus with unique code, name, address, contact email and phone.</li>
+  <li>Map each campus to the university.</li>
+  <li>Assign an InstAdmin to each campus.</li>
+  <li>Configure campus-level settings: rooms, blocks, batches, fee collection mode.</li>
+  <li>Activate records only after verification.</li>
+</ol>
+<p><strong>Business rules:</strong> Campus codes are unique and immutable. A campus cannot be deleted once used in any transaction; it is deactivated. A campus belongs to exactly one university.</p>
+<p><strong>States:</strong> Draft → Active → Inactive → Archived.</p>
+
+<h2>Workflow W-03: Academic Structure — Schools, Departments, Programs</h2>
+<p><strong>Purpose:</strong> Model the academic hierarchy that applicants and students will see.</p>
+<p><strong>Actors:</strong> UnivAdmin (schools, programs), InstAdmin (campus departments), Dean/HOD (advice).</p>
+<h3>Steps</h3>
+<ol>
+  <li>Create schools under the university.</li>
+  <li>Create departments under schools.</li>
+  <li>Create programs (degrees) under departments, with program code, degree type, duration and mode.</li>
+  <li>Create specialisations/streams if the program has them.</li>
+  <li>Link each program to the campuses where it is offered.</li>
+  <li>Link specialisations to programs.</li>
+  <li>Get academic council approval.</li>
+  <li>Activate and publish.</li>
+</ol>
+<p><strong>Business rules:</strong> A program must belong to a department and at least one campus. A specialisation must belong to a program. Codes are unique and immutable. Draft programs never appear in applicant or student views.</p>
+<p><strong>Outputs:</strong> Published academic hierarchy available to admissions, curriculum, fees and timetable.</p>
+
+<h2>Workflow W-04: Subjects and Curriculum</h2>
+<p><strong>Purpose:</strong> Define what will be taught, when, and with what weightage.</p>
+<p><strong>Actors:</strong> Dean/HOD, faculty, UnivAdmin.</p>
+<h3>Steps</h3>
+<ol>
+  <li>Create subjects: subject code, title, department, credits, type (core/elective/lab), semester.</li>
+  <li>Build the curriculum: map subjects to program → semester → credit structure.</li>
+  <li>Define elective groups and subject pools.</li>
+  <li>Define prerequisites and eligibility rules.</li>
+  <li>Define grading scheme and internal/external weightage.</li>
+  <li>Approve curriculum through academic council workflow.</li>
+  <li>Publish curriculum.</li>
+</ol>
+<p><strong>Business rules:</strong> A subject used in any attendance, marks or exam record cannot be deleted — only deactivated. Curriculum must be approved before timetable is built. Elective selection is controlled by published rules.</p>
+
+<h2>Workflow W-05: Academic Year and Terms</h2>
+<p><strong>Purpose:</strong> Establish the time boundaries that everything else references.</p>
+<p><strong>Actors:</strong> UnivAdmin, Registrar.</p>
+<h3>Steps</h3>
+<ol>
+  <li>Create academic year with start and end dates.</li>
+  <li>Create terms/semesters inside the year.</li>
+  <li>Define registration windows, fee due dates, exam windows.</li>
+  <li>Mark the current academic year.</li>
+  <li>Publish.</li>
+</ol>
+<p><strong>Business rules:</strong> Only one academic year may be current at a time. Past years become read-only for transactional changes. Admissions, fees, timetable and exams all validate against these dates.</p>
+
+<h2>Workflow W-06: Fee Heads and Fee Structures</h2>
+<p><strong>Purpose:</strong> Define what is charged, to whom, and when.</p>
+<p><strong>Actors:</strong> Finance Head, UnivAdmin.</p>
+<h3>Steps</h3>
+<ol>
+  <li>Create fee heads: tuition, admission, exam, hostel, transport, library, caution deposit, etc.</li>
+  <li>Create fee structures per program, academic year, campus and category.</li>
+  <li>Define instalment schedules and due dates.</li>
+  <li>Define refundable vs non-refundable heads.</li>
+  <li>Define late-fee rules.</li>
+  <li>Approve and activate with effective dates.</li>
+  <li>Publish.</li>
+</ol>
+<p><strong>Business rules:</strong> A fee structure must map to an active program and academic year. Amounts are non-negative. Once a fee structure is used in any demand or receipt, it is versioned rather than edited. Waivers never delete a fee — they post a separate adjustment.</p>
+
+<h2>Workflow W-07: User Onboarding and Role Assignment</h2>
+<p><strong>Purpose:</strong> Give every person the right access, in the right scope, with the right limits.</p>
+<p><strong>Actors:</strong> UnivAdmin (university and cross-campus users), InstAdmin (campus users).</p>
+<h3>Steps</h3>
+<ol>
+  <li>Create user with employee code, full name, official email, mobile and designation.</li>
+  <li>Assign an application role and, where applicable, additional staff roles.</li>
+  <li>Assign scope: university, institute or both.</li>
+  <li>Assign the campus, school or department.</li>
+  <li>Assign module-level read/write permissions where the university uses dynamic access control.</li>
+  <li>Force password reset or link single sign-on.</li>
+  <li>Require multi-factor for SuperAdmin and highly privileged roles.</li>
+  <li>Test login and verify visible menu items match the role.</li>
+  <li>Record the assignment in the audit log.</li>
+</ol>
+<p><strong>Business rules:</strong> Shared accounts are prohibited. A user cannot approve their own request. Role changes take effect at next login. Inactive users lose access immediately. A user can hold multiple roles; permissions combine.</p>
+
+<h2>Workflow W-08: Notification and Document Templates</h2>
+<p><strong>Purpose:</strong> Standardise communication and official outputs.</p>
+<p><strong>Actors:</strong> UnivAdmin (notification), Document Issuer and Registrar (document templates).</p>
+
+<h3>Steps (notifications)</h3>
+<ol>
+  <li>Create templates for email, SMS (DLT-compliant) and WhatsApp.</li>
+  <li>Insert approved placeholders (applicant name, application number, fee amount, date).</li>
+  <li>Set triggers: submission, defect, offer, payment, result, certificate.</li>
+  <li>Test with a dummy applicant and verify delivery.</li>
+</ol>
+
+<h3>Steps (documents)</h3>
+<ol>
+  <li>Design templates in the Canvas Designer for bonafide, transcript, degree, marksheet and tabulation.</li>
+  <li>Set security serial number ranges.</li>
+  <li>Attach approval workflow.</li>
+  <li>Render a sample and verify layout, spelling and serial.</li>
+  <li>Activate.</li>
+</ol>
+<p><strong>Business rules:</strong> No template contains unapproved placeholders. Certificate serials are never reused. Every generated certificate is archived with its serial.</p>
+
+<h2>Workflow W-09: Admission Cycle Configuration and Publishing</h2>
+<p><strong>Purpose:</strong> Define a complete admission plan so the applicant portal can show correct options.</p>
+<p><strong>Actors:</strong> Admission Approver, UnivAdmin, Registrar, Finance.</p>
+<h3>Steps</h3>
+<ol>
+  <li>Create admission cycle for an academic year, with application start and end dates.</li>
+  <li>Link eligible campuses and programs.</li>
+  <li>Define specialisations available per program.</li>
+  <li>Define seat matrix by program, campus, category and quota.</li>
+  <li>Define reservation categories and required supporting documents.</li>
+  <li>Define eligibility rules: qualifying exam, minimum marks, age, category relaxations.</li>
+  <li>Define application fee.</li>
+  <li>Define the document checklist.</li>
+  <li>Configure the workflow: registration → submission → scrutiny → defect → eligibility → merit → offer → acceptance → fee → enrolment.</li>
+  <li>Configure notification triggers.</li>
+  <li>Review with Registrar and Finance.</li>
+  <li>Publish the cycle.</li>
+  <li>Verify the applicant portal shows exactly the intended campuses, programs and dates.</li>
+</ol>
+<p><strong>Business rules:</strong> Unpublished cycles are invisible to applicants. Closed cycles accept no new applications. Seat matrix cannot exceed approved intake. Eligibility rules must be complete before publishing; partial rules block publication.</p>
+<p><strong>Outputs:</strong> Live, published admission cycle ready for applicants.</p>
+
+<!-- ============ 5 ============ -->
+<h1 class="page-break">5. Admission Workflows</h1>
+
+<h2>Workflow W-10: Applicant Registration and Application</h2>
+<p><strong>Actors:</strong> Applicant (self-service).</p>
+<p><strong>Preconditions:</strong> Admission cycle is published and within the application window.</p>
+<h3>Steps</h3>
+<ol>
+  <li>Applicant registers with mobile/email and verifies by one-time password.</li>
+  <li>Selects admission cycle.</li>
+  <li>Selects campus and program (and specialisation if offered).</li>
+  <li>Fills personal details, contact details and academic history.</li>
+  <li>Uploads documents as per the checklist.</li>
+  <li>Pays the application fee online.</li>
+  <li>Reviews and submits.</li>
+  <li>Receives an application number and acknowledgement notification.</li>
+</ol>
+<p><strong>States:</strong> Draft → Submitted → Under Scrutiny.</p>
+<p><strong>Business rules:</strong> One active application per applicant per cycle unless multiple applications are permitted by configuration. Documents must be in allowed formats and within size limits. Application fee must be paid before submission is accepted. Submitted data is locked unless a defect is raised.</p>
+
+<h2>Workflow W-11: Document Scrutiny and Defect Management</h2>
+<p><strong>Actors:</strong> Section Officer (first line), Admission Approver (decision).</p>
+<h3>Steps</h3>
+<ol>
+  <li>Section Officer opens the scrutiny queue.</li>
+  <li>Verifies each uploaded document against the checklist.</li>
+  <li>Marks each document as accepted or defective with a reason.</li>
+  <li>Admission Approver reviews and raises a defect notification if any item fails.</li>
+  <li>Applicant corrects or re-uploads.</li>
+  <li>Section Officer re-verifies.</li>
+  <li>Application moves to Eligible or Rejected with a recorded reason.</li>
+</ol>
+<p><strong>States:</strong> Under Scrutiny → Defect Raised → Corrected → Eligible / Rejected.</p>
+<p><strong>Business rules:</strong> Every rejection must have a reason visible to the applicant. All document decisions are audited with the acting user and timestamp.</p>
+
+<h2>Workflow W-12: Eligibility Evaluation and Merit List</h2>
+<p><strong>Actors:</strong> Admission Approver.</p>
+<h3>Steps</h3>
+<ol>
+  <li>System evaluates each eligible application against configured eligibility rules.</li>
+  <li>System generates a draft merit list per program, category and quota.</li>
+  <li>Admission Approver reviews ties, relaxations and reserved-category movement.</li>
+  <li>Approver approves and publishes the merit list, or holds it for correction.</li>
+  <li>Applicants are notified of their status.</li>
+</ol>
+<p><strong>Business rules:</strong> Merit order follows configured criteria; manual overrides require a reason. Reserved-category seats cannot be converted without approval. A candidate cannot hold two confirmed seats in the same cycle.</p>
+<p><strong>Outputs:</strong> Published merit list and per-applicant status.</p>
+
+<h2>Workflow W-13: Offer, Acceptance and Enrolment</h2>
+<p><strong>Actors:</strong> Admission Approver (offer), Applicant (acceptance), Accounts Officer (fee), Registrar (enrolment).</p>
+<h3>Steps</h3>
+<ol>
+  <li>Admission Approver issues provisional offers, individually or in bulk.</li>
+  <li>Applicant accepts the offer within the deadline.</li>
+  <li>Accounts Officer confirms the enrolment fee, online or offline.</li>
+  <li>Registrar approves enrolment.</li>
+  <li>System creates the student record and student code.</li>
+  <li>Student portal credentials are issued with forced reset.</li>
+  <li>InstAdmin allocates batch and section.</li>
+  <li>Student appears in timetable, attendance, fee and exam modules.</li>
+</ol>
+<p><strong>States:</strong> Offer Issued → Offer Accepted → Fee Paid → Enrolled.</p>
+<p><strong>Business rules:</strong> No enrolment without offer acceptance and fee clearance, unless a configured waiver exists. No student record without Registrar approval. Enrolment cancellations require Registrar sign-off and are permanently audited.</p>
+
+<h2>Workflow W-14: Cancellation and Refund</h2>
+<p><strong>Actors:</strong> Registrar (approval), Finance Head (refund rule), Accounts Officer (processing).</p>
+<h3>Steps</h3>
+<ol>
+  <li>Request raised by campus or applicant.</li>
+  <li>Registrar reviews reason and supporting evidence.</li>
+  <li>Finance applies the approved refund policy based on the date and reason.</li>
+  <li>Accounts Officer posts the refund and updates the ledger.</li>
+  <li>Registrar cancels the enrolment.</li>
+  <li>Student access is disabled; documents are updated.</li>
+</ol>
+<p><strong>Business rules:</strong> Refund policy is date- and reason-based. All refunds carry an approval trail. Cancelled enrolments are retained in the ledger and never deleted.</p>
+
+<h2>Workflow W-15: CRM and Counselling-Led Admission</h2>
+<p><strong>Actors:</strong> Counsellor, CRM agents, Admission Approver.</p>
+<h3>Steps</h3>
+<ol>
+  <li>Lead captured from enquiry, campaign or walk-in.</li>
+  <li>Counsellor contacts the lead and records follow-ups and preferences.</li>
+  <li>Interested leads are converted to applicants when the cycle opens.</li>
+  <li>Counsellor tracks the application through scrutiny, merit and offer.</li>
+  <li>Admissions team handles final decisions.</li>
+</ol>
+<p><strong>Business rules:</strong> Lead source and follow-up history are retained. Counsellor notes about admissions are separate from confidential counselling notes.</p>
+
+<!-- ============ 6 ============ -->
+<h1 class="page-break">6. Academic Delivery Workflows</h1>
+
+<h2>Workflow W-16: Batch and Section Allocation</h2>
+<p><strong>Actors:</strong> InstAdmin.</p>
+<h3>Steps</h3>
+<ol>
+  <li>Define batches and sections with capacity and class advisor.</li>
+  <li>Allocate enrolled students automatically by program and category, or manually.</li>
+  <li>Publish allocations.</li>
+  <li>Students see their batch and section in the student portal.</li>
+</ol>
+<p><strong>Business rules:</strong> Section capacity cannot be exceeded without approval. Reallocation is audited. A student belongs to exactly one section per term.</p>
+
+<h2>Workflow W-17: Timetable Configuration</h2>
+<p><strong>Actors:</strong> InstAdmin, Dean/HOD.</p>
+<h3>Steps</h3>
+<ol>
+  <li>Define periods, working days and campus calendar.</li>
+  <li>Allocate rooms and labs.</li>
+  <li>Assign faculty to subjects and sections.</li>
+  <li>Build the timetable with conflict detection.</li>
+  <li>Approve and publish.</li>
+</ol>
+<p><strong>Business rules:</strong> A faculty member cannot be double-booked. A room cannot be double-booked. Timetable conflicts block publication. Published timetables are versioned; changes after publication are notified.</p>
+
+<h2>Workflow W-18: Attendance</h2>
+<p><strong>Actors:</strong> TeachingFaculty, Dean/HOD (review).</p>
+<h3>Steps</h3>
+<ol>
+  <li>Faculty opens the attendance register for the scheduled class.</li>
+  <li>Marks present, absent, late or approved leave.</li>
+  <li>Submits.</li>
+  <li>System calculates attendance percentage per subject.</li>
+  <li>Shortage lists are generated for review.</li>
+</ol>
+<p><strong>Business rules:</strong> Attendance cannot be marked for future dates. Corrections after submission require HOD approval and are audited. Attendance percentage drives hall ticket eligibility according to configured rules.</p>
+
+<h2>Workflow W-19: Elective Selection</h2>
+<p><strong>Actors:</strong> Student, Dean/HOD.</p>
+<h3>Steps</h3>
+<ol>
+  <li>Dean/HOD publishes elective pools and selection windows.</li>
+  <li>Student selects electives within allowed limits.</li>
+  <li>System checks prerequisites, capacity and clashes.</li>
+  <li>Dean/HOD approves or allocates.</li>
+  <li>Student timetable updates.</li>
+</ol>
+<p><strong>Business rules:</strong> Selection outside the window is blocked. A student cannot exceed credit limits. Elective capacity is enforced.</p>
+
+<h2>Workflow W-20: Internal Assessment and CIA Marks</h2>
+<p><strong>Actors:</strong> TeachingFaculty, Dean/HOD.</p>
+<h3>Steps</h3>
+<ol>
+  <li>Faculty enters internal assessment marks (tests, assignments, labs).</li>
+  <li>System applies configured weightage.</li>
+  <li>Faculty submits for approval.</li>
+  <li>Dean/HOD reviews and approves or returns.</li>
+  <li>Approved marks flow to result processing.</li>
+</ol>
+<p><strong>Business rules:</strong> Marks must lie within defined maximums. Faculty cannot approve their own submissions. Edits after approval require a correction workflow with a reason.</p>
+
+<h2>Workflow W-21: Student Requests and Grievances</h2>
+<p><strong>Actors:</strong> Student, Section Officer, AdminStaff, Registrar.</p>
+<h3>Steps</h3>
+<ol>
+  <li>Student raises a request: bonafide, leave, certificate, correction of records, grievance.</li>
+  <li>Request routes to the configured approver.</li>
+  <li>Section Officer verifies and forwards.</li>
+  <li>Approver decides.</li>
+  <li>Student receives status and outcome.</li>
+</ol>
+<p><strong>Business rules:</strong> Every request has a defined SLA. Requests cannot be closed without an outcome. Profile corrections require documentary proof.</p>
+
+<!-- ============ 7 ============ -->
+<h1 class="page-break">7. Examination Workflows</h1>
+
+<h2>Workflow W-22: Exam Scheduling</h2>
+<p><strong>Actors:</strong> Controller of Examinations.</p>
+<h3>Steps</h3>
+<ol>
+  <li>Define exam type (internal, semester, supplementary).</li>
+  <li>Map eligible students by subject and registration status.</li>
+  <li>Allocate exam dates, sessions and venues.</li>
+  <li>Assign invigilators and, for CBE, proctors.</li>
+  <li>Publish the exam schedule.</li>
+</ol>
+<p><strong>Business rules:</strong> Students with fee or attendance holds are excluded or flagged. Venue and session conflicts are blocked.</p>
+
+<h2>Workflow W-23: Hall Ticket Generation</h2>
+<p><strong>Actors:</strong> Controller of Examinations, cert-generation service.</p>
+<h3>Steps</h3>
+<ol>
+  <li>System checks eligibility: fee clearance, attendance, registration.</li>
+  <li>Eligible hall tickets are generated as PDFs.</li>
+  <li>Students download from the portal.</li>
+  <li>Ineligible students see the blocking reason.</li>
+</ol>
+<p><strong>Business rules:</strong> No hall ticket without eligibility clearance. Every hall ticket carries the student photo and exam details.</p>
+
+<h2>Workflow W-24: CBE Exam Conduct and Proctoring</h2>
+<p><strong>Actors:</strong> Student, Proctor, Controller, exam engine.</p>
+<h3>Steps</h3>
+<ol>
+  <li>Proctor or controller starts the exam session.</li>
+  <li>Student logs in and is verified.</li>
+  <li>Exam engine serves questions per the blueprint.</li>
+  <li>Heartbeats monitor the session.</li>
+  <li>Proctor views the live stream and receives alerts.</li>
+  <li>Webcam snapshots are captured at intervals.</li>
+  <li>Student submits; attempt is recorded.</li>
+</ol>
+<p><strong>Business rules:</strong> Session interruption is logged and can be resumed within policy. Snapshots are retained securely. Any malpractice flag is raised through the workflow and reviewed by the controller.</p>
+
+<h2>Workflow W-25: Evaluation and Result Verification</h2>
+<p><strong>Actors:</strong> Faculty, Dean/HOD, Controller, Results Publisher.</p>
+<h3>Steps</h3>
+<ol>
+  <li>Scripts or digital attempts are evaluated under blind grading codes.</li>
+  <li>Internal and external marks are consolidated.</li>
+  <li>Department verifies moderation.</li>
+  <li>Controller reviews results, including pass/fail rules and grace marks if configured.</li>
+  <li>Results Publisher checks for fee and disciplinary holds.</li>
+  <li>Results are approved for publishing.</li>
+</ol>
+<p><strong>Business rules:</strong> Marks cannot be changed after publishing without a formal correction workflow. Withholding reasons must be documented. All result decisions are audited.</p>
+
+<h2>Workflow W-26: Result Publishing and Marksheets</h2>
+<p><strong>Actors:</strong> Results Publisher, Document Issuer.</p>
+<h3>Steps</h3>
+<ol>
+  <li>Results Publisher publishes results on the portal.</li>
+  <li>Students view results and grade cards.</li>
+  <li>Marksheets are generated as PDFs with security serials.</li>
+  <li>Transcripts are generated on request through the document workflow.</li>
+</ol>
+<p><strong>Business rules:</strong> Publication is irreversible without an audit-trailed correction. Marksheets cannot be issued before results are published.</p>
+
+<!-- ============ 8 ============ -->
+<h1 class="page-break">8. Finance Workflows</h1>
+
+<h2>Workflow W-27: Fee Demand Generation</h2>
+<p><strong>Actors:</strong> Finance Head, Accounts Officer.</p>
+<h3>Steps</h3>
+<ol>
+  <li>Fee structures are applied to enrolled students by program, year, category and campus.</li>
+  <li>Demands are generated per student and per fee head.</li>
+  <li>Students and parents see dues in the portal.</li>
+  <li>Reminders are sent per configured schedule.</li>
+</ol>
+<p><strong>Business rules:</strong> Demands cannot be generated for inactive fee structures. Duplicate demands are blocked. Each demand is traceable to the fee structure version used.</p>
+
+<h2>Workflow W-28: Online and Offline Payment</h2>
+<p><strong>Actors:</strong> Student, Parent, Accounts Officer.</p>
+<h3>Steps (online)</h3>
+<ol>
+  <li>Student selects demand and pays via gateway.</li>
+  <li>System receives confirmation and posts the receipt.</li>
+  <li>Student downloads the receipt.</li>
+</ol>
+<h3>Steps (offline)</h3>
+<ol>
+  <li>Student pays at the campus counter.</li>
+  <li>Accounts Officer records the payment with mode and reference.</li>
+  <li>Receipt is issued.</li>
+  <li>Ledger updates immediately.</li>
+</ol>
+<p><strong>Business rules:</strong> Payments are disabled during impersonated sessions. Every receipt has a unique number. Partial payments are allowed only if configured. Reconciliation reports must match gateway settlement.</p>
+
+<h2>Workflow W-29: Waivers and Concessions</h2>
+<p><strong>Actors:</strong> Finance Head (approval), Accounts Officer (posting).</p>
+<h3>Steps</h3>
+<ol>
+  <li>Student or campus requests a waiver with reason and evidence.</li>
+  <li>Finance Head reviews against policy.</li>
+  <li>Approval posts an adjustment to the ledger.</li>
+  <li>Student sees reduced dues.</li>
+</ol>
+<p><strong>Business rules:</strong> A waiver never deletes the original demand. Approvals are audited. High-value waivers require dual approval if configured.</p>
+
+<h2>Workflow W-30: No Dues and Clearance</h2>
+<p><strong>Actors:</strong> Accounts Officer, Librarian, Warden, Transport Incharge, Registrar.</p>
+<h3>Steps</h3>
+<ol>
+  <li>Student requests clearance.</li>
+  <li>System checks finance, library, hostel and transport dues.</li>
+  <li>Each department clears or flags dues.</li>
+  <li>Registrar issues final clearance.</li>
+  <li>Clearance enables certificates and convocation participation.</li>
+</ol>
+<p><strong>Business rules:</strong> Clearance cannot be issued while any approved due is outstanding. Clearance is time-stamped and audited.</p>
+
+<!-- ============ 9 ============ -->
+<h1 class="page-break">9. Campus Services Workflows</h1>
+
+<h2>Workflow W-31: Hostel Allocation</h2>
+<p><strong>Actors:</strong> Warden, InstAdmin.</p>
+<h3>Steps</h3>
+<ol>
+  <li>Define blocks, rooms and capacity.</li>
+  <li>Open allocation window.</li>
+  <li>Allocate by merit, distance or policy.</li>
+  <li>Record check-in inspection.</li>
+  <li>Generate hostel demands.</li>
+  <li>At vacating, record damage assessment and dues.</li>
+</ol>
+<p><strong>Business rules:</strong> Room capacity is enforced. Allocation history is retained. Hostel dues block No Dues clearance.</p>
+
+<h2>Workflow W-32: Transport</h2>
+<p><strong>Actors:</strong> Transport Incharge.</p>
+<h3>Steps</h3>
+<ol>
+  <li>Define routes, stops and vehicles with capacity.</li>
+  <li>Open pass registration.</li>
+  <li>Allocate seats by route and stop.</li>
+  <li>Issue QR transit passes.</li>
+  <li>Generate transport dues.</li>
+  <li>Clear transport No Dues at exit.</li>
+</ol>
+<p><strong>Business rules:</strong> Seat capacity is enforced. Passes are non-transferable.</p>
+
+<h2>Workflow W-33: Library Circulation</h2>
+<p><strong>Actors:</strong> Librarian.</p>
+<h3>Steps</h3>
+<ol>
+  <li>Catalogue books with accession numbers.</li>
+  <li>Issue books at the circulation desk.</li>
+  <li>Record returns; calculate overdue fines.</li>
+  <li>Handle lost books through replacement workflow.</li>
+  <li>Clear library No Dues.</li>
+</ol>
+<p><strong>Business rules:</strong> A student cannot borrow beyond the allowed limit while fines are unpaid. Every transaction is audited.</p>
+
+<h2>Workflow W-34: Notices and Forms</h2>
+<p><strong>Actors:</strong> AdminStaff, UnivAdmin, InstAdmin.</p>
+<h3>Steps</h3>
+<ol>
+  <li>Draft a notice with audience (university, campus, program, batch).</li>
+  <li>Schedule or publish immediately.</li>
+  <li>Target audience sees it on the portal.</li>
+  <li>Forms are created, published and reviewed through submissions queue.</li>
+</ol>
+<p><strong>Business rules:</strong> Only authorised roles can publish to university-wide audiences. Published notices are archived, not deleted.</p>
+
+<!-- ============ 10 ============ -->
+<h1 class="page-break">10. Staff, HR and Support Workflows</h1>
+
+<h2>Workflow W-35: Staff Leave</h2>
+<p><strong>Actors:</strong> Staff, Section Officer, Dean/HOD, HR.</p>
+<h3>Steps</h3>
+<ol>
+  <li>Staff applies for leave with dates and reason.</li>
+  <li>Section Officer verifies.</li>
+  <li>Dean/HOD approves, arranging a substitute if required.</li>
+  <li>HR records the leave.</li>
+  <li>Timetable reflects the substitute.</li>
+</ol>
+<p><strong>Business rules:</strong> No self-approval. Substitute planner is mandatory for teaching staff. Leave balance is validated.</p>
+
+<h2>Workflow W-36: Research and PhD Lifecycle</h2>
+<p><strong>Actors:</strong> Scholar, Guide, Dean/HOD, Research Cell.</p>
+<h3>Steps</h3>
+<ol>
+  <li>Scholar registration and guide allocation.</li>
+  <li>Progress reports at defined milestones.</li>
+  <li>Pre-submission seminar.</li>
+  <li>Thesis submission and evaluation.</li>
+  <li>Viva and award processing.</li>
+</ol>
+<p><strong>Business rules:</strong> Milestones cannot be skipped. Guide approval is required at each stage.</p>
+
+<h2>Workflow W-37: Counselling</h2>
+<p><strong>Actors:</strong> Counsellor, Student.</p>
+<h3>Steps</h3>
+<ol>
+  <li>Student books a session from the calendar.</li>
+  <li>Counsellor conducts the session and records confidential notes.</li>
+  <li>Follow-up sessions are scheduled if required.</li>
+  <li>Escalation to student affairs only with consent or per policy.</li>
+</ol>
+<p><strong>Business rules:</strong> Counselling notes are encrypted and restricted to the counsellor. Access is audited.</p>
+
+<h2>Workflow W-38: Analytics and Reporting</h2>
+<p><strong>Actors:</strong> UnivAdmin, Registrar, Finance, Controller, management.</p>
+<h3>Steps</h3>
+<ol>
+  <li>Select report: admission funnel, fee collection, attendance shortage, results, placement, inventory.</li>
+  <li>Apply filters: campus, program, year, category.</li>
+  <li>Export to Excel or PDF.</li>
+  <li>Schedule recurring reports if required.</li>
+</ol>
+<p><strong>Business rules:</strong> Reports respect user scope. Users see only data they are authorised to see.</p>
+
+<!-- ============ 11 ============ -->
+<h1 class="page-break">11. Role-by-Role Daily Operations Guide</h1>
+
+<table>
+  <tr><th>Role</th><th>What you do</th><th>Where</th><th>Escalate to</th></tr>
+  <tr><td>SuperAdmin</td><td>Monitor tenants, backups, audit, maintenance, impersonation for support</td><td>Settings, Audit, Backup</td><td>Platform IT</td></tr>
+  <tr><td>UnivAdmin</td><td>Catalog, programs, users, fee heads, RBAC, notices</td><td>University settings, Users</td><td>Registrar</td></tr>
+  <tr><td>InstAdmin</td><td>Batches, sections, timetable, campus fees, facilities</td><td>Master Data, Timetable</td><td>UnivAdmin</td></tr>
+  <tr><td>Registrar</td><td>Enrolment approval, cancellations, degree gazette, audits</td><td>Admissions, Documents, Audit</td><td>Vice-Chancellor</td></tr>
+  <tr><td>Controller of Examinations</td><td>Exam schedule, CBE monitoring, results</td><td>Examinations, CBE</td><td>Registrar</td></tr>
+  <tr><td>Dean/HOD</td><td>Curriculum, electives, marks approval, leave</td><td>Curriculum, Marks, Leave</td><td>Registrar</td></tr>
+  <tr><td>TeachingFaculty</td><td>Attendance, CIA marks, question bank, leave</td><td>My Subjects</td><td>HOD</td></tr>
+  <tr><td>Finance Head</td><td>Fee structures, waivers, reports</td><td>Fees, Reports</td><td>Finance Committee</td></tr>
+  <tr><td>Accounts Officer</td><td>Demands, receipts, offline payments, defaulters</td><td>Fees</td><td>Finance Head</td></tr>
+  <tr><td>Admission Approver</td><td>Scrutiny, merit, offers, enrolment coordination</td><td>Admissions</td><td>Registrar</td></tr>
+  <tr><td>Document Issuer</td><td>Certificates, serials, transcripts</td><td>Documents</td><td>Registrar</td></tr>
+  <tr><td>Results Publisher</td><td>Verify and publish results</td><td>Results Review</td><td>Controller</td></tr>
+  <tr><td>QuestionBank Approver</td><td>Vet and approve questions</td><td>Question Bank</td><td>Controller</td></tr>
+  <tr><td>Warden</td><td>Hostel allocation, check-in, vacating</td><td>Hostel</td><td>InstAdmin</td></tr>
+  <tr><td>Transport Incharge</td><td>Routes, passes, clearance</td><td>Transport</td><td>InstAdmin</td></tr>
+  <tr><td>Librarian</td><td>Circulation, fines, No Dues</td><td>Library</td><td>InstAdmin</td></tr>
+  <tr><td>Counsellor</td><td>Sessions, confidential notes</td><td>Counsellor Desk</td><td>Student Affairs</td></tr>
+  <tr><td>AdminStaff</td><td>Forms, notices, lookups</td><td>Forms, Notice Board</td><td>Section Officer</td></tr>
+  <tr><td>Section Officer</td><td>Verification queue, task dispatch</td><td>My Tasks</td><td>Admission Approver</td></tr>
+  <tr><td>Student</td><td>Timetable, attendance, fees, results, requests</td><td>Student Portal</td><td>Institute office</td></tr>
+  <tr><td>Applicant</td><td>Apply, upload, pay, accept offer</td><td>Applicant Portal</td><td>Admissions helpdesk</td></tr>
+  <tr><td>Parent</td><td>Attendance, report card, fees</td><td>Parent Portal</td><td>Institute office</td></tr>
+  <tr><td>Alumni</td><td>Certificates, convocation records</td><td>Alumni Portal</td><td>Registrar</td></tr>
+  <tr><td>General Staff</td><td>Directory, notices, personal leave</td><td>Staff self-service</td><td>HR</td></tr>
+</table>
+
+<!-- ============ 12 ============ -->
+<h1 class="page-break">12. Existing Data Migration Workflow (W-39)</h1>
+
+<h2>Purpose</h2>
+<p>Bring existing users, students, staff, subjects, fee balances and historical records into UniversityERP accurately and safely.</p>
+
+<h2>Principles</h2>
+<ol>
+  <li>Clean before you migrate; do not import chaos.</li>
+  <li>Master data first, transactions later.</li>
+  <li>Never import plaintext passwords; use forced reset or single sign-on.</li>
+  <li>Map legacy roles to UniversityERP roles; do not invent roles without approval.</li>
+  <li>Assign scope correctly.</li>
+  <li>Dry-run in staging at least twice.</li>
+  <li>Reconcile counts and financial totals before sign-off.</li>
+  <li>Freeze legacy changes during cutover.</li>
+</ol>
+
+<h2>Phases</h2>
+<table>
+  <tr><th>Phase</th><th>Activity</th><th>Output</th><th>Owner</th></tr>
+  <tr><td>0</td><td>Discover, inventory and freeze legacy data</td><td>Source list, owners, freeze window</td><td>Client IT</td></tr>
+  <tr><td>1</td><td>Extract from legacy systems</td><td>CSV/Excel extracts</td><td>Legacy vendor</td></tr>
+  <tr><td>2</td><td>Clean and map into templates</td><td>Completed workbook</td><td>Process owners</td></tr>
+  <tr><td>3</td><td>Validate and de-duplicate</td><td>Error and duplicate reports</td><td>Migration lead</td></tr>
+  <tr><td>4</td><td>Dry run in staging</td><td>Reconciled test environment</td><td>Implementation</td></tr>
+  <tr><td>5</td><td>UAT</td><td>Business sign-off</td><td>Process owners</td></tr>
+  <tr><td>6</td><td>Cutover</td><td>Production import</td><td>Migration lead</td></tr>
+  <tr><td>7</td><td>Reconcile counts and totals</td><td>Signed reconciliation</td><td>Finance + Registrar</td></tr>
+  <tr><td>8</td><td>Hypercare</td><td>Stable operations</td><td>Support</td></tr>
+</table>
+
+<h2>Existing user migration steps</h2>
+<table>
+  <tr><th>Step</th><th>Detail</th></tr>
+  <tr><td>Extract</td><td>Employee code, name, email, mobile, designation, department, campus, legacy role</td></tr>
+  <tr><td>De-duplicate</td><td>By email, mobile and employee code</td></tr>
+  <tr><td>Map roles</td><td>Clerk → AdminStaff; Professor → TeachingFaculty; HOD → Dean/HOD; Registrar → Registrar</td></tr>
+  <tr><td>Assign scope</td><td>University or institute</td></tr>
+  <tr><td>Assign module access</td><td>Read/write per module</td></tr>
+  <tr><td>Credentials</td><td>Forced reset link or single sign-on</td></tr>
+  <tr><td>MFA</td><td>Mandatory for privileged roles</td></tr>
+  <tr><td>Test</td><td>Login and menu verification for each role</td></tr>
+  <tr><td>Record</td><td>Migration source, date and actor</td></tr>
+</table>
+
+<p><strong>Client decisions required:</strong> which users are active, inactive, retired or shared-service; which historical years must be migrated; whether historical marks and fees must be visible to students.</p>
+
+<!-- ============ 13 ============ -->
+<h1 class="page-break">13. Excel Migration Template Workbook</h1>
+
+<h2>Conventions</h2>
+<ul>
+  <li>One sheet per object; one row per record.</li>
+  <li>No merged cells and no formulas in import sheets.</li>
+  <li>Dates as YYYY-MM-DD.</li>
+  <li>Status values only from the lookup sheet.</li>
+  <li>Keep codes immutable.</li>
+  <li>Include Legacy ID and Notes for traceability.</li>
+</ul>
+
+<h2>Required sheets</h2>
+<table>
+  <tr><th>Sheet</th><th>Purpose</th></tr>
+  <tr><td>00_ReadMe</td><td>Instructions and version</td></tr>
+  <tr><td>01_University</td><td>University root</td></tr>
+  <tr><td>02_Institutes</td><td>Campuses</td></tr>
+  <tr><td>03_Schools</td><td>Schools</td></tr>
+  <tr><td>04_Departments</td><td>Departments</td></tr>
+  <tr><td>05_Programs</td><td>Degrees</td></tr>
+  <tr><td>06_Specializations</td><td>Streams</td></tr>
+  <tr><td>07_AcademicYears</td><td>Years and terms</td></tr>
+  <tr><td>08_Subjects</td><td>Subject master</td></tr>
+  <tr><td>09_Curriculum</td><td>Program–semester–subject mapping</td></tr>
+  <tr><td>10_AdmissionCycles</td><td>Admission plan</td></tr>
+  <tr><td>11_SeatMatrix</td><td>Seats by program/category/quota</td></tr>
+  <tr><td>12_ReservationCategories</td><td>Category master</td></tr>
+  <tr><td>13_FeeHeads</td><td>Fee head master</td></tr>
+  <tr><td>14_FeeStructures</td><td>Fee mapping</td></tr>
+  <tr><td>15_DocumentChecklist</td><td>Required documents</td></tr>
+  <tr><td>16_Users</td><td>Staff and admin users</td></tr>
+  <tr><td>17_RoleAssignments</td><td>Role and scope</td></tr>
+  <tr><td>18_Students</td><td>Existing students</td></tr>
+  <tr><td>19_Applicants</td><td>In-flight applicants</td></tr>
+  <tr><td>20_HistoricalMarks</td><td>Previous results</td></tr>
+  <tr><td>21_FeeLedger</td><td>Opening balances</td></tr>
+  <tr><td>22_Lookups</td><td>Allowed values</td></tr>
+</table>
+
+<h2>Key columns</h2>
+<p><strong>Institutes:</strong> institute_code, institute_name, university_code, address, city, state, contact_email, status, legacy_id.</p>
+<p><strong>Programs:</strong> program_code, program_name, department_code, institute_code, degree_type, duration_years, status.</p>
+<p><strong>Subjects:</strong> subject_code, subject_name, department_code, program_code, semester, credits, subject_type, status.</p>
+<p><strong>Users:</strong> employee_code, full_name, email, mobile, role, scope_type, university_code, institute_code, department_code, designation, status, password_reset_required, legacy_id.</p>
+<p><strong>Students:</strong> student_code, full_name, dob, gender, email, mobile, program_code, institute_code, academic_year, admission_status, category, legacy_id.</p>
+<p><strong>Fee ledger:</strong> student_code, fee_head_code, academic_year, amount_due, amount_paid, balance, due_date, status, legacy_receipt_no.</p>
+
+<h2>Validation rules</h2>
+<ul>
+  <li>All referenced codes must exist.</li>
+  <li>Codes unique within scope.</li>
+  <li>Emails and mobiles valid and de-duplicated.</li>
+  <li>Amounts numeric with two decimals.</li>
+  <li>Student cannot reference an inactive program.</li>
+  <li>Fee ledger must balance.</li>
+  <li>No unsupported characters.</li>
+</ul>
+
+<h2>Reconciliation reports before sign-off</h2>
+<ol>
+  <li>Counts of universities, campuses, schools, departments, programs, subjects.</li>
+  <li>Users by role and scope.</li>
+  <li>Students by program and campus.</li>
+  <li>Fee due, paid and balance totals.</li>
+  <li>Duplicate email and mobile report.</li>
+  <li>Orphan record report.</li>
+  <li>Role exception report.</li>
+  <li>Financial reconciliation against legacy totals.</li>
+</ol>
+
+<!-- ============ 14 ============ -->
+<h1 class="page-break">14. UAT, Go-Live and Hypercare</h1>
+
+<h2>Critical UAT scenarios</h2>
+<table>
+  <tr><th>ID</th><th>Scenario</th><th>Role</th><th>Expected result</th></tr>
+  <tr><td>UAT-01</td><td>Create university and campus</td><td>SuperAdmin</td><td>Records created and audited</td></tr>
+  <tr><td>UAT-02</td><td>Create program and link department</td><td>UnivAdmin</td><td>Program visible in admin</td></tr>
+  <tr><td>UAT-03</td><td>Publish admission cycle</td><td>Admission Approver</td><td>Applicant portal shows program</td></tr>
+  <tr><td>UAT-04</td><td>Applicant sees only published programs</td><td>Applicant</td><td>Unpublished items hidden</td></tr>
+  <tr><td>UAT-05</td><td>Submit application with documents</td><td>Applicant</td><td>Application number generated</td></tr>
+  <tr><td>UAT-06</td><td>Raise document defect</td><td>Section Officer</td><td>Applicant can correct</td></tr>
+  <tr><td>UAT-07</td><td>Generate merit list</td><td>Admission Approver</td><td>Ranking correct</td></tr>
+  <tr><td>UAT-08</td><td>Record offline payment</td><td>Accounts Officer</td><td>Receipt and ledger updated</td></tr>
+  <tr><td>UAT-09</td><td>Student pays online</td><td>Student</td><td>Receipt available</td></tr>
+  <tr><td>UAT-10</td><td>Record attendance</td><td>TeachingFaculty</td><td>Attendance saved</td></tr>
+  <tr><td>UAT-11</td><td>Publish result</td><td>Results Publisher</td><td>Student sees result</td></tr>
+  <tr><td>UAT-12</td><td>Cross-campus access attempt</td><td>InstAdmin</td><td>Access denied</td></tr>
+  <tr><td>UAT-13</td><td>Impersonation session</td><td>SuperAdmin</td><td>Audit created; payments disabled</td></tr>
+  <tr><td>UAT-14</td><td>Migration dry run</td><td>Migration team</td><td>Counts reconcile</td></tr>
+  <tr><td>UAT-15</td><td>Backup and restore drill</td><td>SuperAdmin</td><td>Restore verified</td></tr>
+</table>
+
+<h2>Go-live checklist</h2>
+<ul>
+  <li>Master data signed off by Registrar and Finance.</li>
+  <li>Admission cycle published and tested with a dummy applicant.</li>
+  <li>Users migrated and role-tested.</li>
+  <li>Students migrated and fee ledger reconciled.</li>
+  <li>Fee structures and document templates approved.</li>
+  <li>Notifications tested end to end.</li>
+  <li>Backup and restore tested.</li>
+  <li>Maintenance mode tested.</li>
+  <li>UAT sign-off obtained.</li>
+  <li>Hypercare team and escalation contacts published.</li>
+</ul>
+
+<!-- ============ 15 ============ -->
+<h1 class="page-break">15. Operations, Backup and Incident Handling</h1>
+
+<h2>Backup</h2>
+<ul>
+  <li>SuperAdmin creates a snapshot from Settings → Backup &amp; Disaster Recovery.</li>
+  <li>Options: full database, data-only, configuration-only.</li>
+  <li>Snapshot is checksum-verified and stored in a secure backup store.</li>
+  <li>Restore requires typed confirmation and a maintenance window.</li>
+  <li>Post-restore integrity checks verify counts and relationships.</li>
+  <li>Maintenance mode is then disabled and a notice is broadcast.</li>
+</ul>
+
+<h2>Impersonation</h2>
+<ul>
+  <li>Used only for support and troubleshooting.</li>
+  <li>Payments are disabled during impersonation.</li>
+  <li>Any profile change requires a written reason.</li>
+  <li>The audit records target user, SuperAdmin, origin and reason.</li>
+</ul>
+
+<h2>Incident severity</h2>
+<table>
+  <tr><th>Severity</th><th>Example</th><th>Response target</th></tr>
+  <tr><td>P1</td><td>Portal down, exam cannot start, payment failure</td><td>Immediate</td></tr>
+  <tr><td>P2</td><td>Applicant cannot submit, results not visible</td><td>Same day</td></tr>
+  <tr><td>P3</td><td>Report mismatch, UI issue</td><td>Next business day</td></tr>
+  <tr><td>P4</td><td>Cosmetic</td><td>Planned release</td></tr>
+</table>
+
+<!-- ============ 16 ============ -->
+<h1 class="page-break">16. Troubleshooting Guide</h1>
+
+<table>
+  <tr><th>Issue</th><th>First check</th><th>Then check</th><th>Owner</th></tr>
+  <tr><td>Applicant dropdown empty</td><td>Admission cycle published?</td><td>Program active, seat matrix, dates</td><td>Admission Approver / IT</td></tr>
+  <tr><td>Applicant cannot see a program</td><td>Eligibility rules</td><td>Program–campus mapping</td><td>UnivAdmin</td></tr>
+  <tr><td>User sees wrong campus</td><td>User scope</td><td>Role assignment</td><td>UnivAdmin</td></tr>
+  <tr><td>Fee not visible</td><td>Fee structure effective date</td><td>Program/year mapping</td><td>Finance</td></tr>
+  <tr><td>Result not published</td><td>Verification pending</td><td>Fee or disciplinary hold</td><td>Results Publisher</td></tr>
+  <tr><td>Certificate not generated</td><td>Template active</td><td>Serial range</td><td>Document Issuer</td></tr>
+  <tr><td>Login fails after migration</td><td>Forced reset issued?</td><td>Role and scope</td><td>IT</td></tr>
+  <tr><td>Cross-campus access denied</td><td>Scope guard</td><td>Institute mapping</td><td>IT</td></tr>
+  <tr><td>Payment disabled</td><td>Impersonation active</td><td>Exit impersonation</td><td>SuperAdmin</td></tr>
+  <tr><td>Notification not sent</td><td>Template active</td><td>Worker health, DLT status</td><td>IT</td></tr>
+</table>
+
+<!-- ============ 17 ============ -->
+<h1 class="page-break">17. Appendices</h1>
+
+<h2>Appendix A — Module Map</h2>
+<table>
+  <tr><th>#</th><th>Domain</th><th>Client purpose</th><th>Primary roles</th></tr>
+  <tr><td>01</td><td>CRM</td><td>Student acquisition</td><td>Counsellor, CRM agents</td></tr>
+  <tr><td>02</td><td>Entrance and applicant portal</td><td>Applications and entrance tests</td><td>Applicant, Admission Approver</td></tr>
+  <tr><td>03</td><td>Admissions and merit</td><td>Scrutiny, merit, offers</td><td>Admission Approver, Registrar</td></tr>
+  <tr><td>04</td><td>Student records</td><td>Student master</td><td>Registrar, InstAdmin</td></tr>
+  <tr><td>05</td><td>Catalog and curriculum</td><td>Programs, subjects, curriculum</td><td>UnivAdmin, Dean/HOD</td></tr>
+  <tr><td>06</td><td>Timetable and attendance</td><td>Scheduling and attendance</td><td>InstAdmin, Faculty</td></tr>
+  <tr><td>07</td><td>Examinations and CBE</td><td>Exams, proctoring, results</td><td>Controller, Faculty, Results Publisher</td></tr>
+  <tr><td>08</td><td>Finance</td><td>Fees and ledger</td><td>Finance Head, Accounts Officer</td></tr>
+  <tr><td>09</td><td>Scholarships</td><td>Waivers and concessions</td><td>Finance Head</td></tr>
+  <tr><td>10</td><td>Documents</td><td>Certificates and transcripts</td><td>Document Issuer, Registrar</td></tr>
+  <tr><td>11</td><td>Hostel</td><td>Allocations</td><td>Warden</td></tr>
+  <tr><td>12</td><td>Transport</td><td>Routes and passes</td><td>Transport Incharge</td></tr>
+  <tr><td>13</td><td>Library</td><td>Circulation and fines</td><td>Librarian</td></tr>
+  <tr><td>14</td><td>HR and leave</td><td>Staff workflows</td><td>Dean/HOD, Section Officer</td></tr>
+  <tr><td>15</td><td>Research and PhD</td><td>Research lifecycle</td><td>Dean/HOD</td></tr>
+  <tr><td>16</td><td>Counselling</td><td>Student wellbeing</td><td>Counsellor</td></tr>
+  <tr><td>17</td><td>Workflow and notifications</td><td>Approvals and alerts</td><td>Section Officer, approvers</td></tr>
+  <tr><td>18</td><td>Analytics and WIM</td><td>Reporting, warehouse and inventory</td><td>UnivAdmin, Finance</td></tr>
+</table>
+
+<h2>Appendix B — Admission RACI</h2>
+<table>
+  <tr><th>Activity</th><th>SuperAdmin</th><th>UnivAdmin</th><th>Admission Approver</th><th>Registrar</th><th>Finance</th><th>InstAdmin</th></tr>
+  <tr><td>Create university</td><td>R/A</td><td>C</td><td>I</td><td>I</td><td>I</td><td>I</td></tr>
+  <tr><td>Create campus</td><td>R/A</td><td>C</td><td>I</td><td>I</td><td>I</td><td>I</td></tr>
+  <tr><td>Create program</td><td>I</td><td>R/A</td><td>C</td><td>C</td><td>I</td><td>I</td></tr>
+  <tr><td>Configure admission cycle</td><td>I</td><td>A</td><td>R</td><td>C</td><td>C</td><td>C</td></tr>
+  <tr><td>Publish cycle</td><td>I</td><td>A</td><td>R</td><td>C</td><td>C</td><td>I</td></tr>
+  <tr><td>Scrutiny</td><td>I</td><td>I</td><td>R/A</td><td>C</td><td>I</td><td>C</td></tr>
+  <tr><td>Merit list</td><td>I</td><td>I</td><td>R/A</td><td>C</td><td>I</td><td>C</td></tr>
+  <tr><td>Enrolment fee</td><td>I</td><td>I</td><td>C</td><td>C</td><td>R/A</td><td>I</td></tr>
+  <tr><td>Enrolment approval</td><td>I</td><td>I</td><td>C</td><td>R/A</td><td>C</td><td>C</td></tr>
+  <tr><td>Student creation</td><td>I</td><td>I</td><td>I</td><td>A</td><td>I</td><td>R</td></tr>
+</table>
+<p>R = Responsible, A = Accountable, C = Consulted, I = Informed.</p>
+
+<h2>Appendix C — Glossary</h2>
+<table>
+  <tr><th>Term</th><th>Meaning</th></tr>
+  <tr><td>Master data</td><td>Foundational records such as campuses, programs, subjects and fee heads</td></tr>
+  <tr><td>Publish</td><td>Make a record visible to applicants, students or downstream modules</td></tr>
+  <tr><td>Scope</td><td>University, institute or both</td></tr>
+  <tr><td>Effective date</td><td>The date from which a record becomes valid</td></tr>
+  <tr><td>No Dues</td><td>Clearance confirming no outstanding obligations</td></tr>
+  <tr><td>CBE</td><td>Computer-based examination</td></tr>
+  <tr><td>WIM</td><td>Warehouse and inventory management</td></tr>
+  <tr><td>Module access</td><td>Dynamic per-module read/write permission</td></tr>
+  <tr><td>Effective roles</td><td>The combined permissions from all roles held by a user</td></tr>
+</table>
+
+<h2>Appendix D — Client Sign-Off</h2>
+<table>
+  <tr><th>Area</th><th>Client owner</th><th>Signature</th><th>Date</th></tr>
+  <tr><td>Academic catalog</td><td>Registrar</td><td></td><td></td></tr>
+  <tr><td>Admissions</td><td>Admission Approver</td><td></td><td></td></tr>
+  <tr><td>Finance</td><td>Finance Head</td><td></td><td></td></tr>
+  <tr><td>Examinations</td><td>Controller of Examinations</td><td></td><td></td></tr>
+  <tr><td>IT and security</td><td>University IT Director</td><td></td><td></td></tr>
+  <tr><td>Migration</td><td>Migration Lead</td><td></td><td></td></tr>
+  <tr><td>Go-live</td><td>Project Sponsor</td><td></td><td></td></tr>
+</table>
+
+<hr>
+<p style="text-align:center; font-size:9pt; color:#666;"><strong>End of Complete Client Workflow Handbook</strong></p>
+
+</body>
+</html>
